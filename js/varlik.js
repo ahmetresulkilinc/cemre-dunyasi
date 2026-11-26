@@ -47,8 +47,8 @@ window.CD = window.CD || {};
     if (CD.canli) CD.canli.durum({ kim: k, yer: v.yer, uyku: v.uyku, ruh: v.ruh, t: v.t });
     if (!nabizMi) yay('varlik:degisti', 'ben');
   }
-  // sessiz yerler: karşı telefonda "… şu an X'te" diye görünmez (Safir'in Yeri yalnız içine girene görünür)
-  const SESSIZ_YER = { safir: true, ozel: true };
+  // sessiz yerler: karşı telefonda "… şu an X'te" diye görünmez
+  const SESSIZ_YER = { ozel: true };
   const yerim = () => { const a = CD.aktifBolum ? CD.aktifBolum() : ''; return (a && !SESSIZ_YER[a]) ? a : 'mahalle'; };
 
   /* ---------------------------------------------------------------- karşı kişinin görünümü (senk + canlı birleşimi) */
@@ -261,7 +261,6 @@ window.CD = window.CD || {};
     angela: { ad: "Angela'nın Evi", de: "Angela'nın Evi'nde", em: '⭐' }, panda: { ad: 'Panda Lokantası', de: "Panda Lokantası'nda", em: '🍜' },
     bahce: { ad: 'Bahçe', de: "Bahçe'de", em: '🌷' }, ofke: { ad: 'Öfke Odası', de: "Öfke Odası'nda", em: '🍽️' },
     xox: { ad: 'Oyun Salonu', de: "Oyun Salonu'nda", em: '❌' }, bizim: { ad: 'Bizim Köşemiz', de: "Bizim Köşemiz'de", em: '💗' },
-    safir: { ad: "Safir'in Yeri", de: "Safir'in Yeri'nde", em: '🤍' },
     elele: { ad: 'El Ele Bankı', de: "El Ele Bankı'nda", em: '🤝' }, tahta: { ad: 'Çizim Atölyesi', de: "Çizim Atölyesi'nde", em: '🎨' },
     guzellik: { ad: 'Güzellik Salonu', de: "Güzellik Salonu'nda", em: '💄' },
     mahalle: { ad: 'Mahalle', de: 'mahallede', em: '👋' }

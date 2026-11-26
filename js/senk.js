@@ -29,10 +29,9 @@ window.CD = window.CD || {};
   const CANLI_ARA = 3000;      // ön planda canlı yoklama (sadece damga okunur, çok hafif)
   const DENEME = 4;            // iyimser kilit çakışmasında en fazla deneme
   // mahalle varlığı/postası sık değişir; bunlar gelince "Yeni kayıtlar geldi" fısıltısı çıkmaz (posta kartı zaten söyler)
-  // safir.*: Safir'in Yeri'ndeki çiçek/anı da fısıltısız gelir (Cemre'yi hiçbir şey hazırlıksız yakalamasın)
   // Faz 2: gece mührü, ortak bakım, el ele sayacı, "dinliyorum", oyun durumları da posta kartı/ekranla söylenir → fısıltısız
   // Faz 3: postane/müze/saat kulesi/eğlence/plak kayıtları da posta kartıyla söylenir → fısıltısız (Sanat Galerisi de: 'galeri' postası)
-  const SESSIZ_ANAHTAR = /^(varlik|posta|saklinot|okunan|soru|mektupMuhur|safir|gece|bakim|elele|dinliyor|oyun|postane|muze|sayac|eglence|plak|defter|galeri)\./;
+  const SESSIZ_ANAHTAR = /^(varlik|posta|saklinot|okunan|soru|mektupMuhur|gece|bakim|elele|dinliyor|oyun|postane|muze|sayac|eglence|plak|defter|galeri)\./;
   const MEDYA_ONEK = /^(kaset|sonfoto|tahta|ani|galeri):/;   // genel mağazadaki Faz 2 medyası: kendi posta kartı var, "fotoğraf geldi" denmez
 
   let oda = null, acik = false, bekleyen = 0, sonSenk = 0, calisiyor = false, tekrar = false, durum = 'kapalı';

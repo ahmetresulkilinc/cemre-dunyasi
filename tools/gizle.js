@@ -1,6 +1,6 @@
 /* gizle.js — Kişisel dosyaları (fotoğraflar + mektup) sihirli kelimeyle şifreler.
    Kullanım (proje kökünde):  node site/tools/gizle.js <sihirli-kelime>
-   Kaynak:  gizli-kaynak/bizim/*.jpg, gizli-kaynak/pittiksu/*.jpg, gizli-kaynak/safir/*.jpg, gizli-kaynak/not.txt   (depoya GİRMEZ)
+   Kaynak:  gizli-kaynak/bizim/*.jpg, gizli-kaynak/pittiksu/*.jpg, gizli-kaynak/not.txt   (depoya GİRMEZ)
    Çıktı:   site/gizli/*.enc + site/gizli/manifest.json                                   (depoya girer, şifreli)
    Şifre: PBKDF2-SHA256 (120k tur) → AES-256-GCM. Tarayıcı tarafı: site/js/kilit.js */
 const fs = require('fs');
@@ -45,7 +45,7 @@ const manifest = { surum: 1, salt: salt.toString('base64'), iter: ITER, kontrol:
 fs.writeFileSync(path.join(HEDEF, 'kontrol.enc'), sifrele(Buffer.from('cemre-dunyasi-ok', 'utf8')));
 
 let toplam = 0;
-for (const klasor of ['bizim', 'pittiksu', 'barbie', 'safir', 'tirnak', 'galeri']) {
+for (const klasor of ['bizim', 'pittiksu', 'barbie', 'tirnak', 'galeri']) {
   const d = path.join(KAYNAK, klasor);
   if (!fs.existsSync(d)) continue;
   for (const f of fs.readdirSync(d).sort()) {

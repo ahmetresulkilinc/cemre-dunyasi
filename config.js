@@ -176,19 +176,6 @@ window.CD_CONFIG = {
   ],
 
   /* ---------------------------------------------------------------
-     SAFİR'İN YERİ — fotoğraflar şifreli (gizli/ klasöründe). Sıra burada.
-     "alt" fotoğrafın kısa tarifi; boş kalırsa "Safir" yazılır. Ekranda yazı çıkmaz.
-     --------------------------------------------------------------- */
-  SAFIR: {
-    FOTOLAR: [
-      { yol: "assets/safir/safir-1.jpg",        alt: "" },
-      { yol: "assets/safir/safir-2.jpg",        alt: "" },
-      { yol: "assets/safir/safir-pittiksu.jpg", alt: "" },
-      { yol: "assets/safir/safir-cemre.jpg",    alt: "" }
-    ]
-  },
-
-  /* ---------------------------------------------------------------
      TIRNAK SALONU — Cemre'nin kendi tırnak fotoğrafları (İlham > "Cemre'nin tırnakları").
      Fotoğraflar şifreli (gizli/ klasöründe); yol: "assets/tirnak/....jpg". Liste boşsa sekme görünmez.
      Örnek satır: { yol: "assets/tirnak/tirnak-1.jpg", alt: "Aurora stiletto" },
