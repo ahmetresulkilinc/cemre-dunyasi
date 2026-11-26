@@ -22,7 +22,6 @@ window.CD = window.CD || {};
     angela: 'Konuş, tiz sesle tekrar etsin; giydir, besle, uyut.', panda: 'Mantı, boba, mochi… karnı şişene kadar.',
     bahce: 'Lilyum ve gül ek, sula, açmasını bekle.', ofke: 'Terliği kap, tabakları kır, sonra nefes al.',
     xox: 'İkimiz sırayla oynayalım; hamleni yap, sırası ona geçsin.', bizim: 'İkimize dair küçük şeyler.',
-    safir: 'Safir için küçük, sakin bir köşe.',
     elele: 'İkiniz aynı anda basılı tutunca eller birleşir.', tahta: 'Aynı tuvale birlikte çizin, albüme kaydedin.',
     guzellik: 'Güzellik Salonu.',
     // Faz 3
@@ -65,11 +64,6 @@ window.CD = window.CD || {};
     bizim: { ad: 'Bizim Köşemiz', renk: { l: '@lamba', '|': 'bz-direk', H: 'bz-kalp', T: 'bz-tente', W: 'bz-serit', D: 'bz-duvar', p: 'bz-polaroid', R: 'bz-kapi', B: 'bz-bank' }, satir: [
       '..l.................', '.lll...HH.HH........', '..|...HHHHHHH.......', '..|....HHHHH........', '..|.....HHH.........', '..|..TWTWTWTWTWTWT..', '..|..DDDDDDDDDDDDD..',
       '..|..DppDDDDRRRRDD..', '..|..DppDDDDRRRRDD..', '..|..DDDDDDDRRRRDD..', '..|..DDDDDDDRRoRDD..', '..|.BBBBB...RRRRDD..', '..|.B...B...RRRRDD..', 'ZZZZZZZZZZZZZZZZZZZZ'] },
-    // Safir'in Yeri: Ahmet ile Cemre'nin kedisi Safir için sakin anı köşesi (bölüm: js/bolum/safir.js).
-    // Bölüm kayıtlıysa bina bağlantı olur; değilse eski sakin "yakında" hâli kalır.
-    safir: { ad: "Safir'in Yeri", sakin: true, renk: { G: 'sf-yaprak', g: 'sf-yaprak-koyu', B: 'sf-govde', c: 'sf-cimen', t: 'sf-toprak', w: 'sf-cicek' }, satir: [
-      '......GGGG......', '....GGGGGGGG....', '...GGgGGGGgGG...', '..GGGGGGgGGGGG..', '..GgGGGGGGGGgG..', '...GGGGgGGGGG...', '....GGGGGGGG....',
-      '.......BB.......', '.......BB.......', '.......BB.......', '......BBBB......', '.w.cc.......cc.w', '.ttttttttttttttt', 'ZZZZZZZZZZZZZZZZ'] },
     // Faz 2 binaları
     guzellik: { ad: 'Güzellik Salonu', sakin: true, renk: { S: 'gz-tabela', L: 'gz-ruj', H: 'gz-kalp', C: 'gz-cati', D: 'gz-duvar', M: 'gz-ayna', K: 'gz-koltuk', R: 'gz-kapi' }, satir: [
       '..SSSSSSSSSSSS..', '..SSLSSSSSSHSS..', '.CCCCCCCCCCCCCC.', 'CCCCCCCCCCCCCCCC', '.DDDDDDDDDDDDDD.', '.DMMMMDDDDRRRRD.', '.DMPPMDDDDRRRRD.',
@@ -160,13 +154,12 @@ window.CD = window.CD || {};
   }
 
   /* ================================================================ yerleşim */
-  // bahçenin yanında, oyun binalarından ayrı sakin bir teras: Safir'in Yeri
   // Faz 2: Güzellik Salonu + Çizim Atölyesi terası, El Ele Bankı kendi küçük terasında (bahçeden sonra); Öfke Odası yine en dipte
   // Faz 3: Postane + Saat Kulesi terası (evlerin altında), Anı Müzesi + Hatıra Defteri terası, Plak Dükkanı + Eğlence Köşesi terası (oyunların üstünde).
   // Sanat Galerisi: El Ele Bankı'nın terasında, bankın yanında.
   // Ek binalar: bir bölüm dosyası kendi binasını CD.mhEkBinalar kuyruğuyla ekleyebilir ({ id, ad, aciklama, renk, satir, teras, yalniz }).
   // "yalniz: 'ahmet'" olan bina yalnız o kişinin telefonunda kurulur; tanımı da yalnız o telefonda yüklenen dosyadadır.
-  const TERASLAR = [['bizim', 'pano'], ['pittiksu', 'barbie'], ['postane', 'sayac'], ['tirnak', 'petevi'], ['angela', 'panda'], ['guzellik', 'tahta'], ['muze', 'defter'], ['bahce'], ['elele', 'galeri'], ['safir'], ['plak', 'eglence'], ['xox', 'ofke']];
+  const TERASLAR = [['bizim', 'pano'], ['pittiksu', 'barbie'], ['postane', 'sayac'], ['tirnak', 'petevi'], ['angela', 'panda'], ['guzellik', 'tahta'], ['muze', 'defter'], ['bahce'], ['elele', 'galeri'], ['plak', 'eglence'], ['xox', 'ofke']];
   const EK = {};             // id → ek bina tanımı
   const gorunsun = (id) => !EK[id] || !EK[id].yalniz || CD.kim() === EK[id].yalniz;
   function ekKaydet() {
@@ -182,7 +175,7 @@ window.CD = window.CD || {};
   }
   const terasNo = (id) => TERASLAR.findIndex(t => t.indexOf(id) >= 0);
   const BOLUMLER = ['pittiksu', 'barbie', 'tirnak', 'petevi', 'angela', 'panda', 'bahce', 'ofke', 'xox', 'bizim', 'elele', 'tahta', 'postane', 'muze', 'sayac', 'eglence', 'plak', 'galeri'];
-  const SONRADAN = ['safir', 'guzellik', 'defter'];   // sakin arsalar: dosyası gelince bina kendiliğinden açılır
+  const SONRADAN = ['guzellik', 'defter'];   // sakin arsalar: dosyası gelince bina kendiliğinden açılır
   const evi = (kim) => { const e = (MAH().EV || {})[kim]; return BINA[e] && e !== 'pano' ? e : 'bizim'; };
   const yapimda = (id) => !/[?&]hepsi/.test(location.search) && ((CD.config || {}).YAPIM_ASAMASINDA || []).includes(id);
   const acik = (id) => !!CD.bolumler[id] && !yapimda(id);

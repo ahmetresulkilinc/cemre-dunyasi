@@ -13,7 +13,6 @@
   /* Öfke Odası */    --bd-of-tabela: #FFE3E3; --bd-of-catlak: #3B2A3A; --bd-of-cati: #515766; --bd-of-duvar: #9AA0AE; --bd-of-lamba: #FF7A7A; --bd-of-panjur: #7A8090; --bd-of-panjur-koyu: #5E6674; --bd-duman: #B9C2CF;
   /* Bizim Köşemiz */ --bd-bz-direk: #515766; --bd-bz-kalp: #FF9DB4; --bd-bz-tente: #FF9DB4; --bd-bz-serit: #FFF9F3; --bd-bz-duvar: #FFF1E6; --bd-bz-polaroid: #CDBDF6; --bd-bz-kapi: #E08A6A; --bd-bz-bank: #9C6B4E; --bd-lamba: #515766;
   /* Pano */          --bd-pn-cerceve: #C89B7B; --bd-pn-kagit: #FFF9F3; --bd-pn-cizgi: #736C7E; --bd-pn-direk: #9C6B4E; --bd-pn-kutu: #6F97AC; --bd-bayrak: #FF7A7A;
-  /* Safir'in Yeri */ --bd-sf-yaprak: #8FC7A0; --bd-sf-yaprak-koyu: #6BAF86; --bd-sf-govde: #9C6B4E; --bd-sf-cimen: #A8DDA0; --bd-sf-toprak: #D9C3B4; --bd-sf-cicek: #FFF9F3;
   /* ortak */         --bd-topuz: #F5B54A; --bd-perde: #E8B9C6; --bd-buhar: #FFFFFF; --bd-ay: #FFE9A8;
 }
 
@@ -97,7 +96,6 @@
 @media (hover: hover) { .mh-bina:hover .mh-tabela { background: var(--burun-zemin); } }
 .mh-bina.yapimda { cursor: default; }
 .mh-bina.mh-sakin { cursor: default; }
-.mh-teras[data-ilk="safir"] .mh-binalar { padding-block: var(--b-2); }
 .mh-bina.yapimda .mh-bina-svg { filter: saturate(.4); }
 .mh-iskele { position: absolute; left: 8%; right: 8%; top: 30%; bottom: calc(var(--m-px) * 2); pointer-events: none;
   background: repeating-linear-gradient(90deg, transparent 0 calc(var(--m-px) * 5), var(--bd-pn-cerceve) calc(var(--m-px) * 5) calc(var(--m-px) * 6)),
